@@ -1,85 +1,120 @@
-# 流光账本 · FlowLedger
+<h1 align="center">
+  <img src="docs/images/banner.webp" width="100%" alt="流光账本 · FlowLedger">
+</h1>
 
-一款可离线记账、分析消费、为多个目标存钱的个人 Android 应用。默认深色，可切浅色。所有图标、插图和前端资源随安装包提供。无账号、广告、云端或运行时联网权限。包名为 `com.liuguang.ledger`。
+<p align="center">
+  <strong>记收支、管预算，按计划存钱。</strong><br>
+  完全离线 · 无需登录 · 无广告
+</p>
 
-## 安装与首次使用
+<p align="center">
+  <a href="https://github.com/pgandjared/FlowLedger/releases/download/v1.2.0/FlowLedger-1.2.0-release.apk"><img src="docs/images/download.png" width="224" alt="下载流光账本 v1.2.0 正式版 APK"></a>
+</p>
 
-从 1.0.0 或 1.1.0 升级至 1.2.0 时请使用同一签名的 APK 直接覆盖安装。不要卸载或清除数据。建议定期在「我的 → 备份与迁移」导出加密 JSON。1.2.0 沿用原包名、数据库结构和备份格式。
+<p align="center">
+  Android 7.0+ · <a href="#安装与升级">安装说明</a> · <a href="https://github.com/pgandjared/FlowLedger/releases/tag/v1.2.0">更新日志</a>
+</p>
 
-- 1.2.0 的悬浮底栏和月份按钮使用 Glisse。分段控件支持点选和滑动，弹窗可从标题或把手下拉关闭。点底栏中间的「＋」可随时打开记账面板。
-- 「我的 → 外观与隐私 → 玻璃效果」可切换液态玻璃和轻量玻璃。轻量档关闭实时折射。该偏好只属于当前设备，单独保存，不写入 JSON。系统或应用开启「减少动效」后使用静态底栏。
+<p align="center">
+  <a href="docs/images/home.webp"><img src="docs/images/home.webp" width="31%" alt="首页，查看总资产、本月收支、预算余额和最近账单"></a>&nbsp;
+  <a href="docs/images/analytics.webp"><img src="docs/images/analytics.webp" width="31%" alt="月度统计，查看收支结余、分类占比和支出排行"></a>&nbsp;
+  <a href="docs/images/savings.webp"><img src="docs/images/savings.webp" width="31%" alt="存钱目标，查看累计已存、剩余金额和各项目标进度"></a>
+</p>
 
-- 安装打过签名的 `app-release.apk`，在「我的 → 我的账户」设置初始余额。默认账户为微信钱包、支付宝、银行卡和现金，余额都为零。
-- 点底部「＋」可记支出、收入或转账。左右账户必须不同。转账只有一条记录，会同步调整两个账户，不参与收支和预算。
-- 键盘支持加减乘除，算式上方小字和大号结果一起显示。按「＝」结算，再按「记账」「转账」或「保存」写入。结算后按运算符可接着计算，按数字可重新输入。C 清空整行，退格撤销一位。除数不能为零，零和负数结果可以继续计算。
-- 点记账页的日期可选择「今天」「昨天」或任意过去日期。点日历中间的年月可以快速换月，再点年份可以直接选年。
-- 打开「统计 → 日度」可以逐天查看结余、收支、分类占比和当日账单。右上角的「今天」在日期弹窗中。用当日账单旁的「＋ 记一笔」补记选定日期。底部的全局「＋」仍默认今天。
-- 选择「全部账单」可按日期、类别、账户、类型和备注查找。年度或全部时间视图支持切换按日或按月分组。
-- 预算按月设置。总预算和分类预算各自计算，达到 80%、100% 或超出时在应用内提示。
-- 独立存钱本不会扣减账户余额或计入支出。初始存款也是一条存入记录。每日、每月建议金额分别按剩余天数或自然月数均摊，含今天和截止日，向上取整到分。无期限、已达成和已逾期时暂停建议。
-- 在首页点眼睛可遮盖金额和图表。再次编辑已有金额时，需要单独选择本次显示。「我的 → 减少动效」可关闭数字滚动、过渡和导航栏模糊。
+<p align="center"><sub>首页 · 统计 · 存钱（示例数据，点击放大）</sub></p>
+
+<details>
+<summary>展开查看浅色模式与更多截图</summary>
+
+<p align="center">
+  <a href="docs/images/calculator.webp"><img src="docs/images/calculator.webp" width="31%" alt="记一笔，输入算式并实时预览结果"></a>&nbsp;
+  <a href="docs/images/daily.webp"><img src="docs/images/daily.webp" width="31%" alt="日度统计，查看当天收支、分类占比和账单明细"></a>&nbsp;
+  <a href="docs/images/goal.webp"><img src="docs/images/goal.webp" width="31%" alt="目标详情，查看截止日、每日与每月需存金额以及存取记录"></a>
+</p>
+
+</details>
+
+## 核心功能
+
+- **快速记账**　点底部「＋」记一笔。输入 `12.5 + 8.9 × 2`，直接预览 ¥30.30，按「＝」结算后保存。
+- **账户与流水**　自定义账户和分类，按时间、账户、类型、分类或备注查账。账户间转账只记录一次，不计入收支与预算。
+- **预算与分析**　月度总预算和分类预算用到 80% 时，应用内会提醒。按日、月、年查看结余与分类占比，点支出排行可查明细。
+- **独立存钱本**　为旅行、相机或应急金分别设定目标。存取只改变目标进度，不影响日常账户余额。设置截止日后，流光账本会算出每天、每月还需存多少钱。
+- **外观与隐私**　切换深浅色、液态玻璃或轻量玻璃，支持减少动效。点首页的眼睛图标可隐藏金额和图表。
+
+<details>
+<summary>记账和存钱小技巧</summary>
+
+- **合并几笔开销**时，按「＝」后可以接着输入运算符继续计算。点 `C` 清空算式，退格可撤销一位。
+- **补记过去的账单**时，点记账页的日期选择「昨天」或具体日期。也可以在「统计 → 日度」选好日期，再点当日账单旁的「＋ 记一笔」。底部的全局「＋」始终默认今天。
+- **查找以前的账单**时，打开「全部账单」，在「按年」或「所有时间」范围内切换按日、按月分组。
+- **规划存钱进度**时，每日与每月建议是两种可选节奏。计算包含今天和截止日，按剩余天数或自然月数分摊，向上取整到分。无期限、已达成或已逾期时暂停建议。
+- **调整动效**时，打开「我的 → 外观与隐私」。轻量玻璃关闭实时折射，减少动效会停用数字滚动和底栏模糊。玻璃偏好仅保存在当前设备。
+
+</details>
+
+## 安装与升级
+
+1. [下载 v1.2.0 正式版 APK](https://github.com/pgandjared/FlowLedger/releases/download/v1.2.0/FlowLedger-1.2.0-release.apk)（3.15 MiB），或在 [Releases](https://github.com/pgandjared/FlowLedger/releases/latest) 的 **Assets** 中选择以 `.apk` 结尾的文件。标有 **Source code** 的压缩包供开发使用。
+2. 在 Android 手机上打开 APK，按系统提示完成安装。如果系统要求授权，只需允许当前打开 APK 的浏览器或文件管理器安装应用。安装后可关闭这项授权。
+3. 首次使用时，在「我的 → 我的账户」设置初始余额。微信钱包、支付宝、银行卡和现金的默认余额均为零。回到首页，点「＋」记下第一笔。
+
+> [!IMPORTANT]
+> **从旧版升级时，请先在「我的 → 备份与迁移」导出加密 JSON，再直接覆盖安装。** v1.2.0 沿用原版数据库和备份格式。若系统提示签名不一致，请先核对安装包来源，勿卸载旧版或清除数据。
+
+<details>
+<summary>校验安装包或使用 ADB 安装</summary>
+
+应用包名为 `com.liuguang.ledger`，v1.2.0 的版本代码为 `3`。在 APK 所在目录运行以下 PowerShell 命令。
+
+```powershell
+Get-FileHash .\FlowLedger-1.2.0-release.apk -Algorithm SHA256
+```
+
+确认结果与下方 SHA-256 一致。
+
+```text
+6321f15b023ac3988e787188a04974e797f819b1c025578812f065eea211291a
+```
+
+如已配置 ADB，连接手机并允许 USB 调试后，可用 `-r` 保留应用数据进行升级。
+
+```powershell
+adb devices
+adb install -r .\FlowLedger-1.2.0-release.apk
+```
+
+</details>
 
 ## 备份与换机
 
-在「我的 → 备份与迁移」导出 JSON。默认启用密码加密。建议使用独立长密码，另行妥善保存。用户密码仅在导出和解密时使用，应用没有密码找回功能。
+流光账本不申请联网权限，数据保存在 Android 应用私有的 SQLite 数据库里。请定期将备份保存到应用目录之外，并在另一台设备上保留一份。
 
-1. 将文件保存在应用目录以外，再复制到另一台设备。Android 通过系统文件选择器访问具体文件。
-2. 在新机选择「导入与恢复」，选择 JSON 文件，按提示解密并查看导出时间和各类记录数量。
-3. 换机建议选「完整恢复」，替换目标设备的账本和设置。已有本地数据时请先备份。
-4. 「合并去重」按 UUID 追加，重复记录及同月同分类预算保留本机版本，偏好不变。合并不会传播删除。遇到同名不同 ID 的账户或分类会提示处理，避免错误归并。
-5. 核对账户余额、目标和账单后再清理旧设备。
-
-仅密码加密的 JSON 受备份密码保护。安卓正式版保存在应用私有的 SQLite 数据库中，浏览器开发版使用 IndexedDB。两端使用相同的 JSON 备份格式，各自的本地账本均未额外使用密码加密。金额隐藏只影响界面。普通 JSON 和 CSV 是明文。CSV 含收支与转账，可用 Excel 或 WPS 打开。独立存钱记录只包含在 JSON 内。单个文件上限为 24 MiB。卸载或清除应用数据前务必先验证备份能解密。
-
-安卓端逐笔提交变更，开启 SQLite 完整同步。写入成功后才更新余额和显示成功提示。目标及首笔存入、整本导入、目标及关联流水的删除各自使用单个事务。若数据库读取异常，应用会保留原文件并提示重试。请勿通过清除应用数据处理此类问题。
-
-## 环境与开发
-
-本工程使用 React 19、TypeScript、Vite 7、Tailwind CSS 4、Capacitor 8、Dexie、Zustand、Zod、Day.js、Lucide、Glisse 1.0.2、Motion 和 NumberFlow。统计和数据管理代码按需加载。分段选项、环形进度、可触摸图表与 SVG 插画为独立实现。第三方许可见 `public/NOTICE.txt`。
-
-已验证的开发环境为 Windows、Node 24、JDK 21、Android SDK 36、Build Tools 35.0.0、Gradle Wrapper 8.14.3。浏览器自动化使用 Chrome 或 Edge。其他 Chromium 可通过 `CHROME_BIN` 指定。
-
-```powershell
-npm.cmd ci
-npm.cmd run dev
-```
-
-```powershell
-npm.cmd test
-npm.cmd run test:ui
-npm.cmd run test:load
-npm.cmd run test:performance
-```
-
-首开性能测试在每次页面刷新后只打开一次「记一笔」，使用 393 × 852 的 Chromium 触屏视口，记录点击至首次可见的时间及前 400 毫秒内的帧间隔。可用 `FLOW_SAMPLES` 设置次数，用 `FLOW_PREVIEW_HTML` 指向本机第一阶段预览 HTML 交替采样。结果保存在 `.qa/performance-1x.json`，用于同环境比较，不能代表真机帧率。
-
-`npm.cmd run build` 会整理运行时许可、执行严格类型检查并构建前端。`npm.cmd run sync` 会继续同步 Android 工程。测试脚本只在独立浏览器上下文中生成样本数据，并将截图与临时备份写入 `.qa`。正式包没有示例账单。
-
-## 发行签名
-
-在本机原项目中运行以下命令即可使用原有密钥重新构建。PowerShell 脚本优先使用项目内的 `.tools/sdk`。其他环境需配置好 `ANDROID_HOME` 和 `JAVA_HOME`。首次从源码压缩包开始需先执行 `npm.cmd ci`，首次下载 Gradle 和依赖需要联网。
-
-```powershell
-pwsh -NoProfile -File .\scripts\release.ps1
-adb install -r ".\android\app\build\outputs\apk\release\app-release.apk"
-```
-
-缓存完整时脚本可加 `-Offline`。发布新版本前请调整 `android/app/build.gradle` 的版本号。保持应用 ID、签名、WebView 本地源以及数据库名一致，以便覆盖安装和保留本地数据。
-
-请把 `.signing/flowledger.p12` 和 `.signing/password.txt` 一并保存到受保护的位置。它们是开发者升级签名材料，与账本备份密码相互独立。源码归档不含这两项。一套全新独立签名可在空签名目录中使用 `-CreateSigningKey` 生成，无法覆盖安装使用旧密钥签名的版本。
-
-## 代码位置
-
-| 路径 | 内容 |
+| 导出格式 | 内容与用途 |
 | --- | --- |
-| `src/domain/` | 金额解析、日期计划、统计、预算、去重和引用完整性 |
-| `src/storage/` | 安卓 SQLite 事务适配、浏览器 Dexie 数据库、文件选择、密码加密与 CSV |
-| `src/ui/` 和 `src/styles/` | 主题、图标、数字、进度条、动效和导航状态 |
-| `src/pages/` | 首页、流水、存钱、统计、预算、设置和恢复 |
-| `android/app/src/main/` | SQLite 存储、系统文件选择器、状态栏、启动图标、清单与备份限制 |
-| `scripts/` 和 `test/` | 构建、签名、单元、浏览器与大账本测试 |
+| **加密 JSON** | 默认选项。完整备份账单、账户、分类、存钱流水、目标、预算和账本设置，恢复时需要密码。 |
+| **普通 JSON** | 同样的完整数据，以明文保存。仅建议在可信设备间使用。 |
+| **CSV** | 用 Excel 或 WPS 查看收支与转账明细。文件为明文，不含独立存钱流水，无法用于恢复。 |
 
-金额以整数分保存，单笔最多 9 位整数和 2 位小数。记账计算器中的每个数可输入 9 位整数和 6 位小数，算式最多 120 个字符。计算时用 BigInt 保留分子分母，先乘除后加减，同级从左至右，最后四舍五入到分。算式只在本次输入中保留。账户余额由期初与收支转账汇总，目标余额由独立存取记录汇总。同日存取按当日净额检查，历史任一天结束时的已存额都不能为负。
+1. 在旧设备打开「我的 → 备份与迁移 → 导出 JSON 备份」。保留密码加密，妥善保存密码。应用无法找回遗忘的密码。
+2. 在新设备选择「导入与恢复」，打开 JSON 文件，按提示解密并核对预览。单个文件上限为 24 MiB。
+3. 新设备空白时可选「完整恢复」，这会替换本机账本和设置。已有账单想保留时，先备份再选「合并去重」。合并按 UUID 追加，重复记录及同月同分类预算保留本机版本。
+4. 核对账户余额、账单和存钱目标后，再清理旧设备上的数据。
 
-数据库使用 `FlowLedger` 版本 1。修改表结构时保留旧版本声明，并添加显式迁移。JSON 版本 1 严格校验字段、整数金额、日期、ID、外键、预算唯一性和历史存钱余额。导入写入在同一个 IndexedDB 事务中执行。密码备份使用 Web Crypto 的 PBKDF2-HMAC-SHA-256 和 AES-256-GCM，每次导出独立生成随机盐和初始化向量。
+> [!NOTE]
+> 隐藏金额只影响屏幕显示。备份密码仅保护加密 JSON，不会为本机数据库、普通 JSON 或 CSV 额外加密。
 
+## 本地开发
+
+使用 React 19、TypeScript、Vite 7、Tailwind CSS 4 和 Capacitor 8。安装 Node.js 24 后，可在本地启动浏览器开发版。
+
+```sh
+git clone https://github.com/pgandjared/FlowLedger.git
+cd FlowLedger
+npm ci
+npm run dev
+```
+
+浏览器开发版使用独立的 IndexedDB，与 Android 版共用 JSON 备份格式。请使用示例数据调试。
+
+[开发、测试与 Android 打包指南](docs/development.md) · [第三方许可](public/NOTICE.txt) · [反馈问题](https://github.com/pgandjared/FlowLedger/issues)
