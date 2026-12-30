@@ -1,6 +1,7 @@
 {
   "name": "flowledger",
   "version": "1.2.0",
+  "license": "MIT",
   "description": "流光账本 · 本地记账与独立存钱本",
   "scripts": {
     "test": "vitest run",

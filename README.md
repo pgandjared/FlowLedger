@@ -8,11 +8,17 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="docs/images/badge-license.svg" alt="许可证 MIT"></a>
+  <a href="https://github.com/pgandjared/FlowLedger/releases/tag/v1.2.0"><img src="docs/images/badge-release.svg" alt="正式版 v1.2.0"></a>
+  <a href="#安装与升级"><img src="docs/images/badge-android.svg" alt="Android 7.0 及以上"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/pgandjared/FlowLedger/releases/download/v1.2.0/FlowLedger-1.2.0-release.apk"><img src="docs/images/download.png" width="224" alt="下载流光账本 v1.2.0 正式版 APK"></a>
 </p>
 
 <p align="center">
-  Android 7.0+ · <a href="#安装与升级">安装说明</a> · <a href="https://github.com/pgandjared/FlowLedger/releases/tag/v1.2.0">更新日志</a>
+  <a href="#安装与升级">安装说明</a> · <a href="https://github.com/pgandjared/FlowLedger/releases/tag/v1.2.0">更新日志</a> · <a href="#开源协议">开源协议</a>
 </p>
 
 <p align="center">
@@ -117,4 +123,10 @@ npm run dev
 
 浏览器开发版使用独立的 IndexedDB，与 Android 版共用 JSON 备份格式。请使用示例数据调试。
 
-[开发、测试与 Android 打包指南](docs/development.md) · [第三方许可](public/NOTICE.txt) · [反馈问题](https://github.com/pgandjared/FlowLedger/issues)
+[开发、测试与 Android 打包指南](docs/development.md) · [反馈问题](https://github.com/pgandjared/FlowLedger/issues)
+
+## 开源协议
+
+流光账本采用 [MIT 许可证](LICENSE)。你可以使用、修改、分发和商用本项目。复制或分发本软件或其实质性部分时，请保留原版权声明和许可声明。
+
+第三方组件各自遵循其原有许可证，详见[第三方许可声明](public/NOTICE.txt)。
