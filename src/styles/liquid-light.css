@@ -1,0 +1,11 @@
+:root[data-theme=light] .home-page {background:radial-gradient(ellipse 80% 220px at 70% -60px,#939ffa1d,transparent)}
+:root[data-theme=light] .app .flow-month,:root[data-theme=light] .app .fallback-month {--lg-field-glass:#ffffffcf;color:#232941}
+:root[data-theme=light] .flow-month.lg-button svg {color:var(--sub)}
+:root[data-theme=light] .flow-tabs.lg-tab-bar[data-icons] {--lg-field-glass:rgb(249 251 255 / .76);--lg-tab-selected:#4d50c5;--lg-tab-well:#756bfd25;--lg-foreground:#465066;--lg-tab-selection:transparent;--lg-lens:rgb(149 152 252 / .15)}
+:root[data-theme=light] .liquid-nav {box-shadow:0 8px 24px #49538829,0 2px 4px #7288af1c}
+:root[data-theme=light] .flow-add {color:var(--accent)}
+:root[data-theme=light] .app .bill-sheet .calculator-pad .calc-op {color:var(--accent);background:#e1e5ff}
+:root[data-theme=light] .app .bill-sheet .calculator-pad .calc-tool {color:var(--sub)}
+:root[data-theme=light] .app .bill-sheet .calculator-pad button:active {background-color:#d6daf2}
+:root[data-theme=light] [data-mode=frost] .flow-tabs .lg-tab-bar-glass.lg-glass {--lg-glass:#f8faffee}
+.app[data-reduced=true] .main-shell {transform:none;border-radius:0}

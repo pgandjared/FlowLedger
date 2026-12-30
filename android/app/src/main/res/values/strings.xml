@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">流光账本</string>
+    <string name="title_activity_main">流光账本</string>
+    <string name="package_name">com.liuguang.ledger</string>
+    <string name="custom_url_scheme">com.liuguang.ledger</string>
+</resources>

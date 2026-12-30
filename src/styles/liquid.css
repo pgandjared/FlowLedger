@@ -1,0 +1,188 @@
+@import "./liquid-home.css";
+@import "./liquid-dock.css";
+@import "./liquid-sheet.css";
+@import "./liquid-light.css";
+
+/* Opaque page surfaces. Optical treatments are confined to floating controls. */
+:root {
+  --gleam:rgba(218,230,255,.34);
+  --flow-ease:cubic-bezier(.2,.82,.23,1);
+  --flow-pop:cubic-bezier(.18,1.45,.37,1);
+  --bevel:inset 0 1px 1px #e8f0ff35,inset 0 0 0 1px #d8e2ff1a,inset 0 -1px 2px #d7e4ff0b;
+  --chip-sheen:linear-gradient(150deg,#e4edff12,#d7e2ff03 60%,#c7d1ff08);
+  --thumb:linear-gradient(154deg,#424a62,#2c3349);
+  --air:rgba(97,105,231,.14);
+  --violet-gloss:radial-gradient(ellipse 76% 108% at 80% 140%,#d396ff6e,transparent),linear-gradient(145deg,#8a9eff,#7379fd 42%,#655ae4);
+  --action-edge:inset 0 1.5px 1px #ffffff77,inset 0 0 0 1px #e2eaff33,inset 0 -1px 2px #a2b9ff4f,0 4px 13px #5554db21;
+}
+:root[data-theme=light] {
+  --gleam:rgba(255,255,255,.9);
+  --bevel:inset 0 1px 1px white,inset 0 0 0 1px #acb4d522,0 2px 5px #465dab0b;
+  --chip-sheen:linear-gradient(150deg,#ffffffa3,#ffffff06 66%,#e1e5ff25);
+  --thumb:linear-gradient(156deg,white,#fcfcff);
+  --air:#8b92ff1f;
+  --violet-gloss:linear-gradient(147deg,#697dfa,#5e61e1 51%,#644fe4);
+}
+.app .num,.calculator-display,.keypad,.goal-counts,.stat-period,.calendar,.month-grid,.version {font-variant-numeric:tabular-nums}
+.app .page:is(.analytics,.my-page,.savings) {background:radial-gradient(ellipse 90% 250px at 77% -68px,var(--air),transparent)}
+.app .card {border-radius:21px}
+.app :is(.stat-summary,.identity-card,.savings-hero) {border-radius:28px}
+@supports (corner-shape:superellipse(1.42)){
+  .app :is(.card,.asset-card,.sheet,.confirm-modal,.badge,.setting-icon,.app-avatar,.keypad button:not(.pad-submit)) {corner-shape:superellipse(1.42)}
+}
+.app .badge,.app .setting-icon {box-shadow:inset 0 1px 1px #ffffff16}
+.app .btn {border-radius:99px;font-weight:620;transition:transform .2s var(--flow-ease),opacity .15s}
+.app .btn.primary:not(.mint-btn),.app .month-grid button[aria-pressed=true],.app .calendar-days button[aria-pressed=true] span {
+  border-color:transparent;color:#fff;background:var(--violet-gloss);box-shadow:var(--action-edge)
+}
+.app :is(.btn.secondary,.accent-action,.stats-budget,.panel-title .icon-btn,.goal-foot button,.calendar-heading .icon-btn) {
+  border-radius:99px;background-image:var(--chip-sheen);box-shadow:var(--bevel)
+}
+.app .btn:active:not(:disabled),.app .panel-title .icon-btn:active {transform:scale(.955);transition-duration:.065s}
+.app :is(.btn,.icon-btn,.flow-add,.segments button,.switch,.goal-foot button,.lg-tab):focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.app .empty-icon {border-radius:25px;background-image:var(--chip-sheen);box-shadow:var(--bevel)}
+
+/* Segments: the highlighted lens translates directly within its own rail. */
+.app .segments {
+  --lip:3px;position:relative;gap:0;padding:var(--lip);isolation:isolate;touch-action:pan-y;user-select:none;
+  display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));border:0;border-radius:99px;
+  box-shadow:inset 0 0 0 1px var(--line),inset 0 1px 4px #04052518;
+}
+.app .segments button {
+  position:relative;z-index:1;min-width:0;min-height:37px;touch-action:pan-y;
+  border-radius:99px;transition:color .16s,transform .16s var(--flow-pop)
+}
+.app .segments.small button {min-height:29px;padding-inline:13px}
+.app .segments button:active {transform:scale(.97);opacity:1}
+.app .segments .segment-active {
+  position:absolute;inset:var(--lip) auto var(--lip) var(--lip);z-index:0;pointer-events:none;
+  width:calc((100% - 2 * var(--lip)) / var(--count));border-radius:99px;
+  background:var(--thumb);box-shadow:var(--bevel),0 3px 7px #02072421;
+  transform:translate3d(var(--slide,var(--selected)),0,0);
+  transition:transform .27s cubic-bezier(.23,1.16,.25,1)
+}
+.app .segments[data-sliding] .segment-active {
+  transition:none;transform:translate3d(var(--slide,var(--selected)),0,0) scale(1.025,1.06);
+  box-shadow:var(--bevel),0 3px 12px #3747a342,inset 0 1px 8px #dce6ff23;
+}
+.app .segments.small button[aria-pressed=true] {color:var(--accent)}
+.app .quick-body .segments button[aria-pressed=true] {color:var(--action)}
+.app .quick-body .segments {flex-shrink:0}
+
+/* Analytics */
+.app .stat-summary {
+  padding-top:15px;
+  background:radial-gradient(ellipse 85% 163% at 50% -38%,var(--chip),transparent 83%),
+    linear-gradient(155deg,var(--air),transparent 65%),var(--surface);
+  box-shadow:inset 0 1px 1px var(--line),var(--shadow)
+}
+.stat-period {gap:4px}
+.app .stat-period .day-trigger,.app .stat-period .fallback-month {background-color:var(--surface-hi);background-image:var(--chip-sheen);box-shadow:var(--bevel);border-radius:99px;padding-inline:12px;min-height:36px}
+.app .summary-net {padding:15px 0 18px}
+.app .stat-split {border-top:1px solid var(--line);padding-top:15px;margin-inline:14px}
+.app .stats-budget {min-height:44px;font-weight:570;padding-inline:17px}
+.app .chart-card,.app .day {border-radius:22px}
+.app .rank-row .progress>div,.app .goal-card .progress>div,.app .plan-card .progress>div {
+  background-image:linear-gradient(105deg,#ffffff03,#ffffff30);box-shadow:inset 0 1px #ffffff36
+}
+.app :is(.rank-row,.setting-row,.manage-row,.record-row,.goal-main,.choices button):active {transition-duration:.08s;transform:scale(.989)}
+.app .rank-row:active,.app button.setting-row:active,.app .manage-row:active {background-image:linear-gradient(90deg,transparent,var(--chip) 25% 78%,transparent);opacity:.93}
+
+/* Savings: keep mint for independent savings, iris for the common actions. */
+.app .savings-hero {
+  background:radial-gradient(ellipse 82% 95% at 86% 15%,#26c3ac8e,transparent 72%),
+    radial-gradient(ellipse 80% 72% at 95% 110%,#478df37a,transparent),
+    linear-gradient(135deg,#137d75 0%,#11605e 47%,#16425f 100%);
+  box-shadow:inset 0 1px 1px #d6fff674,inset 0 0 0 1px #cbfff528,0 7px 21px #02323822
+}
+.app .savings-hero .light-wave {animation:wave-settle .65s var(--flow-ease) both;transform-origin:right center}
+.app .goal-card .progress {height:7px}
+.app .goal-foot button {min-height:35px;position:relative}
+.app .goal-foot button:after,.app .switch:after {content:"";position:absolute;inset:-5px}
+.app .goal-ring {border-radius:50%;background:radial-gradient(closest-side,var(--soft),transparent)}
+.app .goal-head .badge,.app .goal-intro .badge {box-shadow:inset 0 1px 1px #e1eeff24}
+.app .goal-card .goal-numbers>.num {letter-spacing:-.02em}
+.app .goal-detail {background:radial-gradient(ellipse 100% 180px at 50% 170px,var(--soft),transparent 95%)}
+.app .plan-card {box-shadow:inset 0 1px 0 var(--edge),var(--shadow)}
+
+/* Profile and management lists */
+.app .identity-card {
+  background:radial-gradient(ellipse 65% 150% at 0 7%,#796cff30,transparent),
+    radial-gradient(ellipse 45% 160% at 100% 112%,#55a9ff1e,transparent),var(--surface);
+  box-shadow:inset 0 1px 0 var(--line);padding-block:22px
+}
+.identity-card .version {background:var(--chip);color:var(--accent);font-weight:610;padding:4px 9px;border-radius:30px;white-space:nowrap}
+.app .grouped {border-radius:21px}
+.app .setting-icon {border-radius:11px}
+.app .setting-name b,.material-title b {font-size:14.5px;font-weight:560}
+.material-row {position:relative;display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 0;min-height:59px}
+.material-title {display:flex;align-items:center;gap:12px}
+.material-row:before,.material-row~.setting-row:before {content:"";position:absolute;inset:0 0 auto 46px;height:1px;background:var(--line)}
+.material-note {margin:-3px 0 10px 46px;font-size:12px;color:var(--sub)}
+.app .material-row .segments.small button {padding-inline:11px;min-height:30px}
+.app .material-row .segments {margin-left:auto}
+.app .switch {width:49px;height:29px;box-shadow:var(--bevel);background-image:var(--chip-sheen)}
+.app .switch:after {inset:-8px 0}
+.app .switch span {width:23px;height:23px;background:linear-gradient(157deg,#fff 20%,#e8eeff);box-shadow:0 1px 3px #0810553b,inset 0 1px 1px white;transition:transform .25s var(--flow-pop)}
+.app .switch[aria-checked=true] {background-image:var(--violet-gloss)}
+.app .switch[aria-checked=true] span {transform:translateX(20px)}
+.app .switch:active {transform:none;opacity:1}
+.app .switch:active span {transform:translateX(2px) scale(1.19,1)}
+.app .switch[aria-checked=true]:active span {transform:translateX(18px) scale(1.19,1)}
+
+/* Editors, stacked sheets, calendar, backups and confirmations */
+.app .panel {background:radial-gradient(ellipse 90% 220px at 78% -115px,var(--air),transparent),var(--bg)}
+.app .panel-title .icon-btn {background-color:var(--surface-hi);width:38px;height:38px;position:relative}
+.app .panel-title .icon-btn:after {content:"";position:absolute;inset:-5px}
+.app .panel>.panel-title {padding-inline:var(--pad)}
+.app .sheet .quick-body {overscroll-behavior:contain}
+.app .layer.over {contain:layout style paint}
+.app .sheet-body .month-grid button {border-radius:17px}
+.app .month-grid button:not([aria-pressed=true]) {box-shadow:inset 0 1px 1px var(--edge)}
+.app .calendar-days button span {border-radius:50%;transition:transform .2s var(--flow-ease)}
+.app .calendar-days button:active span {transform:scale(.93)}
+.app .choices button {min-width:0}
+.app .option-body {position:relative}
+.app .option-list button {min-height:55px;text-align:left;overflow-wrap:anywhere}
+.app .option-list .choose-check {margin-left:auto}
+.app .choice-button {display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;box-shadow:var(--bevel);background-image:var(--chip-sheen)}
+.app .choice-button>svg {flex-shrink:0;color:var(--sub)}
+.app .choice-button.plain-select {border-radius:99px;min-height:37px;padding-inline:10px}
+.app .filters .choice-button {min-height:40px}
+.app .btn.mint-btn {box-shadow:var(--bevel),0 4px 14px #28c6a731}
+:root[data-theme=light] .app .switch[aria-checked=false] {background:#d1d8e9}
+.app .choices .choose-check {display:grid;place-items:center}
+.app .choices .num {font-variant-numeric:tabular-nums;flex-shrink:0}
+.app .quick-body .account-choice {border-radius:99px}
+.app .keypad:not(.calculator-pad) button {border-radius:16px;box-shadow:inset 0 1px 0 #ffffff11}
+.app .keypad:not(.calculator-pad) .pad-submit {background:var(--violet-gloss);box-shadow:var(--action-edge);border-radius:20px}
+.app .type-deposit .keypad .pad-submit {background:linear-gradient(160deg,#83f1d3,#42cea9);color:#053e34;box-shadow:var(--bevel),0 4px 15px #28c6a72e}
+.app .confirm-modal,.app .celebrate {
+  border-radius:28px;
+  background:radial-gradient(ellipse 85% 165px at 75% -60px,var(--air),transparent),var(--sheet);
+  box-shadow:var(--bevel),var(--dock-shadow)
+}
+.app .toast {border-radius:99px;background-image:var(--chip-sheen);box-shadow:var(--bevel),var(--dock-shadow)}
+.app .layer[inert] {pointer-events:none}
+.app[data-mode=flat] .main-shell {transform:none}
+.app[data-mode=frost] .main-shell[inert] {transform:translateY(3px) scale(.98)}
+.app .main-shell[inert] .flow-tabs .lg-tab-bar-glass.lg-glass {backdrop-filter:none;background-color:var(--dock)}
+.app[data-mode=flat] .fallback-month {background-color:var(--surface-hi)}
+.app[data-reduced=true] .segments[data-sliding] .segment-active {transform:translate3d(var(--slide,var(--selected)),0,0)}
+:root[data-theme=light] .app .scrim {background:rgb(13 24 64 / .33)}
+:root[data-theme=light] .app .sheet {box-shadow:0 -12px 53px #38457029,inset 0 1px #fff}
+:root[data-theme=light] .app .segments {background:var(--well)}
+:root[data-theme=light] .app .segments .segment-active {background:var(--thumb);box-shadow:0 1px 4px #2b397120,inset 0 1px 1px #fff}
+:root[data-theme=light] .app .stat-period .day-trigger {background-color:#fff}
+:root[data-theme=light] .app .savings-hero {color:#fff}
+@media (max-width:370px) {
+  .app .segments.small button,.app .material-row .segments.small button {padding-inline:8px}
+  .app .stat-period .day-trigger {padding-inline:6px}
+  .stat-period {gap:0}
+  .app .identity-card {padding-inline:13px;gap:10px}
+  .identity-card .version {font-size:11px;padding-inline:7px}
+  .app .stat-split {margin-inline:5px}
+  .app .material-title {gap:9px}
+}
+@media(max-height:750px){.app .quick-body .segments button{min-height:32px}}
+

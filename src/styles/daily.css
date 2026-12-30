@@ -1,0 +1,87 @@
+/* Keep the numeric rows thumb-sized. Give the scrollable category picker the
+   remaining height, snapping to one, two or three complete rows. */
+.bill-sheet {
+  --key-h:clamp(44px,6.65dvh,61px);
+  --key-gap:7px;
+  --rows:3;
+  --fixed:298px;
+  --grid-room:calc(100dvh - var(--safe-t) - var(--safe-b) - var(--fixed) - var(--key-h) * 5 - var(--key-gap) * 4);
+  --cell-h:clamp(55px,calc(var(--grid-room) / var(--rows) - 4px),68px);
+}
+.bill-sheet .quick-body {padding-bottom:12px}
+.bill-sheet .quick-account {min-height:42px;margin-top:4px}
+.bill-sheet .quick-note {min-height:42px;margin-bottom:5px}
+.bill-sheet .category-grid {max-height:calc((var(--cell-h) + 4px) * var(--rows) - 2px);row-gap:4px;grid-auto-rows:var(--cell-h)}
+.bill-sheet .category-grid button {min-height:0;padding:0;gap:2px;justify-content:center}
+.bill-sheet .category-grid .badge {width:min(40px,calc(var(--cell-h) - 20px));height:min(40px,calc(var(--cell-h) - 20px));border-radius:13px}
+.bill-sheet .transfer-box {min-height:132px;margin-bottom:9px}
+.bill-sheet .calculator-display {height:70px;gap:9px}
+.calc-values {display:flex;flex-direction:column;align-items:flex-end;min-width:0;flex:1;gap:1px;line-height:1.2}
+.calculator-display small {max-width:29%;flex:none}
+.calc-values .formula {font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;font-size:14px;letter-spacing:.3px;line-height:19px;overflow:auto;max-width:100%;touch-action:pan-x;user-select:text}
+.calc-values output {line-height:1.17}
+.calc-values .formula+output {font-size:31px}
+.calc-values output.long,.calc-values .formula+output.long {font-size:clamp(20px,6.7vw,28px);letter-spacing:-.5px}
+.calc-values output.calc-error,.calc-values .formula+output.calc-error {font-size:17px;color:var(--rose);font-weight:550;line-height:36px;letter-spacing:0}
+.keypad.calculator-pad {grid-auto-rows:var(--key-h);gap:var(--key-gap)}
+.calculator-pad .calc-op {background:var(--chip);color:var(--accent);font-size:25px}
+.calculator-pad .calc-tool {color:var(--sub);font-size:19px}
+.calculator-pad .pad-submit {grid-area:4/4/6/5}
+.calc-save {display:flex;flex-direction:column;align-items:center;gap:6px}
+.calc-equals {font-size:32px;font-weight:520;line-height:1}
+.calc-save,.calc-equals {animation:key-result .16s cubic-bezier(.21,.83,.32,1)}
+@keyframes key-result {from {opacity:.35;transform:scale(.9)}}
+@media(max-height:842px){
+  .bill-sheet {--rows:2;--key-gap:6px}
+}
+@media(max-height:760px){
+  .bill-sheet {--fixed:274px}
+  .bill-sheet .quick-body {padding-bottom:9px}
+  .bill-sheet .quick-body .segments button {min-height:30px}
+  .bill-sheet .calculator-display {height:61px}
+  .bill-sheet .sheet-title {min-height:45px;padding-block:3px}
+  .bill-sheet .calc-values .formula+output:not(.long):not(.calc-error){font-size:29px}
+}
+@media(max-height:684px){
+  .bill-sheet {--rows:1;--key-gap:5px}
+  .bill-sheet .transfer-box {min-height:103px;padding:7px 9px;margin-bottom:5px}
+  .bill-sheet .transfer-box p {margin-top:4px}
+}
+@media(max-width:359px){
+  .bill-sheet {--key-gap:5px}
+  .calculator-display small {max-width:24%;font-size:12px}
+}
+
+/* The date sheet uses the same tokens as month/year selection. */
+.calendar-shortcuts {display:flex}
+.calendar-shortcuts button {min-height:40px;min-width:42px;padding:0 6px;font-size:13px;color:var(--accent);font-weight:600}
+.calendar {padding-top:4px}
+.calendar-heading {padding:1px 0 9px}
+.calendar-heading button:nth-child(2) {min-height:42px;display:flex;align-items:center;gap:5px;font-size:17px;font-weight:620}
+.calendar-heading button:nth-child(2) svg {color:var(--sub)}
+.calendar-heading .icon-btn {background:var(--surface-hi);color:var(--sub);width:40px;height:40px}
+.calendar-days,.calendar-week {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.calendar-week {font-size:12px;color:var(--sub);line-height:35px;margin-bottom:4px;border-bottom:1px solid var(--edge)}
+.calendar-days,.calendar-options {animation:date-appear .15s cubic-bezier(.21,.83,.32,1)}
+@keyframes date-appear {from{opacity:.45;transform:translateY(3px)}}
+.calendar-days button {font-size:15px;min-height:clamp(42px,5.8dvh,51px);display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.calendar-days button span {width:min(39px,100%);aspect-ratio:1;border-radius:14px;display:grid;place-items:center}
+.calendar-days button[data-neighbor=true] {color:var(--muted)}
+.calendar-days button[aria-current=date] span {color:var(--accent);background:var(--chip);font-weight:680}
+.calendar-days button[aria-pressed=true] span {color:white;background:var(--grad);font-weight:650;box-shadow:inset 0 1px 0 #ffffff50}
+.calendar-days button:disabled {opacity:.3}
+.calendar-options {padding:9px 0 18px}
+.calendar-options button {height:54px}
+.stat-period.stat-day {padding-inline:42px}
+.stat-day button {min-height:40px}
+.stat-day .eye {right:6px}
+.stat-day .day-trigger {padding-inline:5px}
+.daily-bills .day {padding:2px 14px}
+.daily-bills .section-title small {font-weight:475;margin-left:4px;font-size:12px}
+.daily-empty {text-align:center;padding:28px 0;color:var(--sub);font-size:13px}
+@media(max-width:365px){
+  .stat-day .period-btn {font-size:13px}
+  .stat-day .eye {right:1px}
+  .calendar-shortcuts button {min-width:39px;padding-inline:4px}
+}
+

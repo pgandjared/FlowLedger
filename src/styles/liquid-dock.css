@@ -1,0 +1,75 @@
+/* Keep moving content visible at the edge, without washing out the labels. */
+.app .main-shell:after {height:calc(102px + var(--safe-b));background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 75%,transparent),transparent 92%)}
+.liquid-nav {
+  --h:68px;--inset:6px;--button:55px;
+  position:absolute;z-index:2;bottom:calc(13px + var(--safe-b));left:calc(var(--safe-l) + var(--pad));right:calc(var(--safe-r) + var(--pad));
+  height:var(--h);border-radius:999px;
+  box-shadow:0 9px 27px #0006, 0 3px 8px #0003;
+}
+.liquid-track {width:100%;height:100%;position:relative}
+@supports (width:1cqw) {
+  .liquid-track {container-type:inline-size}
+  .liquid-track > .flow-tabs {--slot-w:calc((100cqw - 12px) / 5)}
+}
+.liquid-track .flow-tabs.lg-tab-bar[data-icons] {
+  --lg-tab-width:var(--slot-w,66px);--lg-tab-height:calc(var(--h) - 2 * var(--inset));
+  --lg-tab-inset:var(--inset);--lg-field-glass:rgb(30 36 58 / .50);--lg-field-shine:.61;
+  --lg-field-outline:#d2e2ff29;--lg-field-saturate:1.65;--lg-field-gain:1.05;
+  --lg-glass-bend:1.55;--lg-glass-dispersion:.42;--lg-tab-well:rgb(112 131 244 / .22);--lg-lens:rgb(169 192 255 / .14);
+  --lg-tab-selected:#c4ccff;--lg-foreground:#c7d0e6;
+  --lg-tab-selection:linear-gradient(143deg,#d8e3ff23,#b7caff06 62%,#ffffff14);
+  display:flex;width:100%;height:100%;padding:var(--inset);
+}
+.flow-tabs .lg-tab-bar-glass.lg-glass {
+  --lg-blur:5.5px;
+  background-image:var(--lg-rim,none),linear-gradient(158deg,#e0edff25 0%,#e6f1ff09 36%,#9eb5ff04 67%,#dbe5ff1c);
+}
+.flow-tabs.lg-tab-bar>.lg-tab-bar-glass.lg-glass[data-rim], .flow-tabs>.lg-tab-bar-glass.lg-glass {
+  box-shadow:inset 0 1px 1px #e3ebff36,inset 0 -1px 1px #dceaff1c,inset 0 0 0 1px #e2edff1c, inset 0 3px 8px #cdd5ff0d;
+}
+.flow-tabs .lg-tab-lens:before {box-shadow:inset 0 1px 1px #f0f1ff45,inset 0 0 0 .5px #dae5ff27,inset 0 -1px 2px #b3b7ff28}
+.flow-tabs.lg-tab-bar[data-icons] :is(.lg-tab,.lg-tab-copy) {font-size:11px;line-height:16px;gap:4px;font-weight:550;letter-spacing:.1px}
+.flow-tabs .lg-tab-text {text-box:normal}
+.flow-tabs .lg-tab-icon>svg,.flat-tabs svg {height:22px;width:22px;stroke-width:1.9}
+.flow-tabs .lg-tab-copy .lg-tab-icon>svg {stroke-width:2.25}
+.flow-tabs .lg-tab-copy .lg-tab-text {font-weight:640}
+.flow-tabs .lg-tab:nth-child(3) {visibility:hidden}
+.flow-tabs .lg-tab:active,.liquid-nav .flow-add:active {opacity:1;transform:none}
+.liquid-nav .flow-add {
+  position:absolute;bottom:0;left:calc(40% + 1.2px);width:calc((100% - 12px)/5);height:calc(var(--h) + 14px);z-index:4;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;
+  color:#c0c8ff;padding-bottom:8px;border-radius:100px;
+}
+.liquid-nav .add-jewel,.liquid-nav .add-jewel.lg-glass[data-tint] {
+  display:grid;place-items:center;position:absolute;top:0;width:var(--button);height:var(--button);
+  border-radius:50%;color:white;background-color:#7566fc;
+  --lg-rim-shine:.86;backdrop-filter:none;
+  background-image:var(--lg-rim,none),
+    radial-gradient(ellipse 63% 33% at 35% 0%,#f4faff89,transparent),
+    radial-gradient(ellipse 65% 34% at 32% 106%,#7cc9ffd1,transparent),
+    radial-gradient(ellipse 45% 60% at 104% 78%,#d1a6ffe0,transparent),
+    linear-gradient(142deg,#92afff 0%,#7c82ff 33%,#5c51e7 68%,#9984ff 100%);
+  box-shadow:inset 0 1.5px 1.7px #f3f9ffa3,inset 0 -1.7px 2px #b1b7ff6b,
+    inset 0 0 0 1px #d6d9ff70,0 3px 9px #25239a61,0 6px 21px #7972ff50;
+  transition:scale .27s var(--flow-pop);cursor:pointer;
+}
+.add-jewel>svg.lucide {stroke-width:2.35;filter:drop-shadow(0 1px 1px #32368d42)}
+.add-jewel:before {content:"";position:absolute;inset:3px;pointer-events:none;border-radius:50%;
+  background:linear-gradient(165deg,#ffffff38,transparent 32%,transparent 82%,#d9dfff2e);box-shadow:inset 0 1px #ffffff5c,inset 0 -1px #d6e0ff55}
+.main-shell[inert] .flow-tabs>.lg-tab-bar-glass {backdrop-filter:none;background-color:var(--dock)}
+.flow-add:active .add-jewel {scale:.91;transition-duration:.065s}
+.flow-add small {color:inherit;font-size:11px;font-weight:620;line-height:15px}
+[data-mode=frost] .flow-tabs .lg-tab-bar-glass.lg-glass {--lg-blur:5px;--lg-glass:rgb(30 35 51 / .86)}
+.flat-tabs {height:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:var(--inset);background:var(--surface-hi);border-radius:100px;box-shadow:inset 0 0 0 1px var(--dock-edge)}
+.flat-tabs button {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--sub);border-radius:40px}
+.flat-tabs small {font-size:11px;font-weight:550;color:inherit}
+.flat-tabs button[aria-current] {background:var(--chip);color:var(--accent)}
+@supports not (backdrop-filter:blur(1px)){
+  .flow-tabs .lg-tab-bar-glass.lg-glass {background-color:var(--dock)!important}
+}
+@media(max-height:550px) {
+ .liquid-nav {--h:58px;--inset:6px;--button:46px;bottom:calc(7px + var(--safe-b))}
+ .liquid-nav .flow-add {padding-bottom:6px}
+ .flow-tabs.lg-tab-bar[data-icons] :is(.lg-tab,.lg-tab-copy) {gap:1px}
+}
+@media(max-width:343px) {.liquid-nav{--button:50px}.liquid-nav .flow-add {padding-bottom:11px}}

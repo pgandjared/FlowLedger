@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.tools/
+.signing/
+.qa/
+*.jks
+*.p12
+*.keystore
+*.apk
+*.aab
+*.idsig
+.env*
+*.local
+coverage/
+*.log
+.DS_Store
+
